@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game - Responsive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="mobile-header">
+            <div class="mobile-title">
+                <h1>🎮 Memory</h1>
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+            </div>
+            
+            <div class="mobile-stats">
+                <div class="mobile-stat">
+                    <span>⏱️</span>
+                    <span id="mobile-time">0s</span>
+                </div>
+                <div class="mobile-stat">
+                    <span>🔄</span>
+                    <span id="mobile-moves">0</span>
+                </div>
+                <div class="mobile-stat">
+                    <span>⭐</span>
+                    <span id="mobile-score">1000</span>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <h2>🎮 Memory Game</h2>
+                    <button class="close-sidebar" id="close-sidebar">×</button>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Temps</div>
+                            <div class="stat-value" id="time">0s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Mouvements</div>
+                            <div class="stat-value" id="moves">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Score</div>
+                            <div class="stat-value" id="score">1000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Niveau</div>
+                            <div class="stat-value" id="level">Facile</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-section">
+                    <h3>Configuration</h3>
+                    
+                    <div class="control-group">
+                        <label>Difficulté:</label>
+                        <select id="difficulty" class="modern-select">
+                            <option value="easy">Facile (4x4)</option>
+                            <option value="medium">Moyen (4x5)</option>
+                            <option value="hard">Difficile (5x6)</option>
+                            <option value="expert">Expert (6x6)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Thème:</label>
+                        <select id="theme" class="modern-select">
+                            <option value="default">Bleu-Violet</option>
+                            <option value="nature">Nature</option>
+                            <option value="sunset">Sunset</option>
+                            <option value="ocean">Océan</option>
+                        </select>
+                    </div>
+
+                    <div class="buttons-group">
+                        <button id="start-btn" class="btn btn-primary">
+                            🚀 Commencer
+                        </button>
+                        <button id="reset-btn" class="btn btn-secondary">
+                            🔄 Redémarrer
+                        </button>
+                        <button id="pause-btn" class="btn btn-warning">
+                            ⏸️ Pause
+                        </button>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h3>Comment jouer</h3>
+                    <ul>
+                        <li>Cliquez sur les cartes pour les retourner</li>
+                        <li>Trouvez les paires identiques</li>
+                        <li>Moins de mouvements = meilleur score</li>
+                        <li>Le timer commence au premier clic</li>
+                    </ul>
+                </div>
+
+                <div class="leaderboard-sidebar">
+                    <h3>🏆 Meilleurs Scores</h3>
+                    <div id="scores-list" class="scores-list">
+                        <div class="score-item">Facile: --</div>
+                        <div class="score-item">Moyen: --</div>
+                        <div class="score-item">Difficile: --</div>
+                        <div class="score-item">Expert: --</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <main class="main-content">
+            
+            <header class="desktop-header">
+                <h1>Jeu de Mémoire - Responsive</h1>
+                <div class="progress-container">
+                    <div class="progress-label">Progression</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+            </header>
+
+            <div class="game-area">
+                <div id="game-board" class="game-board"></div>
+                
+                <div class="mobile-controls">
+                    <button id="mobile-start" class="btn btn-primary mobile-btn">
+                        🚀 Start
+                    </button>
+                    <button id="mobile-reset" class="btn btn-secondary mobile-btn">
+                        🔄 Reset
+                    </button>
+                    <button id="mobile-pause" class="btn btn-warning mobile-btn">
+                        ⏸️ Pause
+                    </button>
+                </div>
+            </div>
+
+            <div class="desktop-leaderboard">
+                <h3>🏆 Meilleurs Scores</h3>
+                <div id="desktop-scores" class="scores-grid">
+                    <div class="score-item">Facile: --</div>
+                    <div class="score-item">Moyen: --</div>
+                    <div class="score-item">Difficile: --</div>
+                    <div class="score-item">Expert: --</div>
+                </div>
+            </div>
+        </main>
+
+        <div id="message" class="message hidden">
+            <div class="message-content">
+                <h3 id="message-title">Félicitations!</h3>
+                <p id="message-text"></p>
+                <div class="message-buttons">
+                    <button id="close-message" class="btn btn-primary">OK</button>
+                    <button id="play-again" class="btn btn-secondary">Rejouer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

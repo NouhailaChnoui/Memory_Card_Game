@@ -1,0 +1,700 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --nature-gradient: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+    --sunset-gradient: linear-gradient(135deg, #f46b45 0%, #eea849 100%);
+    --ocean-gradient: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+    --sidebar-width: 320px;
+    --header-height: 70px;
+    --mobile-header-height: 120px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.mobile-header {
+    display: none;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.mobile-title h1 {
+    color: #333;
+    font-size: 1.4em;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-stats {
+    display: flex;
+    justify-content: space-around;
+}
+
+.mobile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar-content {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo h2 {
+    color: #333;
+    font-size: 1.3em;
+}
+
+.close-sidebar {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #666;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--primary-gradient);
+    transition: background 0.5s ease;
+    min-height: 100vh;
+}
+
+body[data-theme="nature"] .main-content {
+    background: var(--nature-gradient);
+}
+
+body[data-theme="sunset"] .main-content {
+    background: var(--sunset-gradient);
+}
+
+body[data-theme="ocean"] .main-content {
+    background: var(--ocean-gradient);
+}
+
+.desktop-header {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.desktop-header h1 {
+    color: white;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.progress-label {
+    font-weight: 500;
+}
+
+.progress-bar {
+    width: 200px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    font-weight: bold;
+    min-width: 40px;
+}
+
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+.game-board {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    max-width: 95%;
+    margin: 0 auto;
+}
+
+.card {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.card:hover:not(.matched):not(.flipped) {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card.flipped {
+    background: white;
+    color: #333;
+    transform: rotateY(180deg) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card.matched {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A);
+    color: white;
+    cursor: default;
+    transform: scale(1) rotateY(0);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.mobile-controls {
+    display: none;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mobile-btn {
+    padding: 10px 15px;
+    font-size: 0.9em;
+    min-width: 80px;
+}
+
+/* ===== LEADERBOARD ===== */
+.desktop-leaderboard {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.leaderboard-sidebar {
+    display: none;
+}
+
+.desktop-leaderboard h3 {
+    color: white;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.scores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.score-item {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
+    color: white;
+    font-weight: 500;
+    backdrop-filter: blur(5px);
+    font-size: 0.9em;
+}
+
+.message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.message.hidden {
+    display: none;
+}
+
+.message-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.message-content h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.message-content p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.message-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.game-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #667eea;
+}
+
+.stat-icon {
+    font-size: 1.3em;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.8em;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+}
+
+.controls-section h3,
+.instructions h3 {
+    color: #333;
+    margin-bottom: 12px;
+    font-size: 1em;
+}
+
+.control-group {
+    margin-bottom: 12px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #555;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+.modern-select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.buttons-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+    transform: translateY(-1px);
+}
+
+.instructions {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.instructions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.instructions li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    font-size: 0.85em;
+}
+
+.instructions li:last-child {
+    border-bottom: none;
+}
+
+
+/* Tablettes */
+@media (max-width: 1024px) {
+    .desktop-header h1 {
+        font-size: 1.6em;
+    }
+    
+    .progress-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .progress-bar {
+        width: 150px;
+    }
+    
+    .card {
+        width: 65px;
+        height: 65px;
+        font-size: 22px;
+    }
+}
+
+/* Grands téléphones et petites tablettes */
+@media (max-width: 768px) {
+    .mobile-header {
+        display: block;
+    }
+    
+    .desktop-header {
+        display: none;
+    }
+    
+    .desktop-leaderboard {
+        display: none;
+    }
+    
+    .leaderboard-sidebar {
+        display: block;
+    }
+    
+    .mobile-controls {
+        display: flex;
+    }
+    
+    .sidebar {
+        width: 85%;
+    }
+    
+    .game-board {
+        padding: 15px;
+        gap: 8px;
+    }
+    
+    .card {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .progress-container {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-header {
+        padding: 8px 12px;
+    }
+    
+    .mobile-title h1 {
+        font-size: 1.2em;
+    }
+    
+    .mobile-stat {
+        font-size: 0.8em;
+    }
+    
+    .game-board {
+        padding: 10px;
+        gap: 6px;
+    }
+    
+    .card {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+    
+    .mobile-btn {
+        padding: 8px 12px;
+        font-size: 0.8em;
+        min-width: 70px;
+    }
+    
+    .message-content {
+        padding: 20px;
+    }
+    
+    .message-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+    
+    .game-board {
+        gap: 4px;
+        padding: 8px;
+    }
+    
+    .mobile-stats {
+        gap: 5px;
+    }
+    
+    .mobile-stat {
+        font-size: 0.75em;
+    }
+}
+
+/* Desktop - Sidebar visible */
+@media (min-width: 769px) {
+    .app-container {
+        flex-direction: row;
+    }
+    
+    .sidebar {
+        position: static;
+        left: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .menu-toggle,
+    .close-sidebar,
+    .sidebar-overlay {
+        display: none;
+    }
+}
+
+/* Grands écrans */
+@media (min-width: 1200px) {
+    .card {
+        width: 80px;
+        height: 80px;
+        font-size: 26px;
+    }
+    
+    .game-board {
+        gap: 12px;
+        padding: 25px;
+    }
+}
+
+/* Écrans très larges */
+@media (min-width: 1440px) {
+    .card {
+        width: 90px;
+        height: 90px;
+        font-size: 28px;
+    }
+}
+
+/* Orientation paysage sur mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .mobile-header {
+        padding: 5px 10px;
+    }
+    
+    .mobile-stats {
+        gap: 10px;
+    }
+    
+    .game-area {
+        padding: 10px;
+    }
+    
+    .card {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .mobile-controls {
+        margin-top: 10px;
+    }
+}
